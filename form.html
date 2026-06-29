@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدخال نتائج اختبار القدرات</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    <!-- Bootstrap 5 RTL -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Card -->
+        <div class="header-card">
+            <div class="header-content">
+                <div class="school-logo-container">
+                    <img src="school_logo.jpeg" alt="مدارس نخبة الشمال" class="school-logo" onerror="this.style.display='none'">
+                </div>
+                <h1 class="form-title">
+                    <span class="title-line-1">درجات طلاب النخبة</span>
+                    <span class="title-line-2">في اختبار القدرات</span>
+                </h1>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <form id="studentForm" class="form-container">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="أدخل الاسم الكامل">
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="grade">الصف <span class="required">*</span></label>
+                    <select id="grade" name="grade" required>
+                        <option value="">اختر الصف</option>
+                        <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                        <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                    </select>
+                    <span class="error-message" id="gradeError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="score">أعلى درجة في اختبار القدرات <span class="required">*</span></label>
+                    <input type="number" id="score" name="score" required min="0" max="100" placeholder="أدخل الدرجة">
+                    <span class="error-message" id="scoreError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">صورة النتيجة <span class="required">*</span></label>
+                    <input type="file" id="image" name="image" accept="image/jpeg,image/jpg,image/png" required>
+                    <small class="file-info">يُسمح بملفات JPG و PNG فقط. الحد الأقصى للحجم: 5MB</small>
+                    <span class="error-message" id="imageError"></span>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="submitText">إرسال البيانات</span>
+                    <span id="submitLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+            
+            <div class="principal-info">
+                <p>مدير المدرسة: <span class="principal-name">محمد نصر الدين</span></p>
+            </div>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                <h3>✓ تم إدخال البيانات بنجاح!</h3>
+                <p>شكراً لك على إدخال بياناتك.</p>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <p class="footer-copyright">جميع الحقوق محفوظة © 2026</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>عرض نتائج اختبار القدرات</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-logo-container">
+                <a href="https://northelite0.com/" target="_blank" class="school-link">
+                    <img src="school_logo.jpeg" alt="مدارس نخبة الشمال" class="school-logo" onerror="this.style.display='none'">
+                </a>
+            </div>
+            <h1>عرض نتائج اختبار القدرات</h1>
+            <p>مدارس نخبة الشمال الأهلية والعالمية</p>
+            <p class="subtitle">جميع النتائج المدخلة في النظام</p>
+        </header>
+
+        <main>
+            <div class="dashboard-controls">
+                <div class="search-filter-section">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="ابحث بالاسم...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <div class="filter-box">
+                        <select id="gradeFilter">
+                            <option value="">جميع الصفوف</option>
+                            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                            <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+
+                    <div class="sort-box">
+                        <select id="sortBy">
+                            <option value="score_desc">الأعلى درجة</option>
+                            <option value="created_desc">الأحدث إدخالاً</option>
+                            <option value="created_asc">الأقدم إدخالاً</option>
+                            <option value="score_asc">الأقل درجة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-count">
+                    <span id="resultsCount">0</span> نتيجة
+                </div>
+                <div class="export-actions">
+                    <button id="exportPdfBtn" class="export-pdf-btn" type="button">تصدير النتائج PDF</button>
+                    <button id="exportImagesBtn" class="export-images-btn" type="button">تصدير الصور ZIP</button>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                <div class="loader"></div>
+                <p>جاري تحميل البيانات...</p>
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>لا توجد نتائج متاحة</p>
+            </div>
+
+            <div class="table-container">
+                <table id="resultsTable" class="results-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الصف</th>
+                            <th>الدرجة</th>
+                            <th>تاريخ الإدخال</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- سيتم إنشاؤها ديناميكياً -->
+            </div>
+        </main>
+
+        <div class="navigation">
+            <a href="form.html" class="nav-link">إدخال بيانات جديدة</a>
+            <a href="https://northelite0.com/" target="_blank" class="nav-link nav-link-secondary">العودة إلى موقع المدرسة</a>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <h3>مدارس نخبة الشمال الأهلية والعالمية</h3>
+                <div class="footer-contact">
+                    <p><strong>رقم الهاتف:</strong> <a href="https://wa.me/966507461898" target="_blank">0507461898</a></p>
+                    <p><strong>الموقع الإلكتروني:</strong> <a href="https://northelite0.com/" target="_blank">northelite0.com</a></p>
+                </div>
+                <p class="footer-copyright">جميع الحقوق محفوظة © 2024</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal لعرض الصورة -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modalImage" src="" alt="صورة النتيجة">
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
